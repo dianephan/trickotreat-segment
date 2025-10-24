@@ -1,0 +1,4 @@
+fastapi
+uvicorn
+launchdarkly-server-sdk
+python-dotenv
