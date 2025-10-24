@@ -1,0 +1,150 @@
+body {
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #1a1a1a;
+    color: white;
+}
+
+h1 {
+    color: #ff6b35;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+p {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #ccc;
+}
+
+.costume-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    height: auto;
+    grid-auto-flow: row;
+}
+
+button {
+    padding: 15px 20px;
+    font-size: 16px;
+    background-color: #ff6b35;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background-color: #e55a2b;
+    transform: translateY(-2px);
+}
+
+.result {
+    margin-top: 30px;
+    text-align: center;
+    display: none;
+}
+
+.status {
+    padding: 15px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+
+.trick-version {
+    background-color: #8b0000;
+    color: #ff1744;
+    border: 2px solid #ff1744;
+}
+
+.treat-version {
+    background-color: #ff69b4;
+    color: #ffd700;
+    border: 2px solid #ffd700;
+}
+
+/* Body background for trick version */
+body.trick-mode {
+    background-image: url('/static/tumblr_e114488a3cf0924bb5493ef56937d7d3_0230a125_500.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-blend-mode: multiply;
+    background-color: rgba(139, 0, 0, 0.7);
+}
+
+/* Body background for treat version */
+body.treat-mode {
+    background-image: url('/static/cute-aesthetic-halloween-candies-rtk58qnutndude8p.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-blend-mode: multiply;
+    background-color: rgba(255, 105, 180, 0.7);
+}
+
+
+/* Moving treat emojis animation */
+body.treat-mode::before {
+    content: '🍭🍬🍫🍪🍰🧁🍩🍭🍬🍫🍪🍰🧁🍩🍭🍬🍫🍪🍰🧁🍩';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    font-size: 2rem;
+    opacity: 0.3;
+    z-index: -1;
+    animation: moveEmojis 20s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes moveEmojis {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0%); }
+}
+
+/* Additional treat emojis floating around */
+body.treat-mode .floating-emoji {
+    position: fixed;
+    font-size: 1.5rem;
+    opacity: 0.6;
+    z-index: -1;
+    pointer-events: none;
+    animation: floatAround 15s linear infinite;
+}
+
+@keyframes floatAround {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}

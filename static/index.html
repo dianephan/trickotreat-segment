@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎃 Halloween Trick or Treat 🎃</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎃 Halloween Trick or Treat! 🎃</h1>
+        <p>Choose your Halloween costume to see if you get a trick or treat!</p>
+        
+        <div class="costume-buttons">
+            <button onclick="checkCostume('witch')">🧙‍♀️ Witch</button>
+            <button onclick="checkCostume('princess')">👸 Princess</button>
+            <button onclick="checkCostume('ghost')">👻 Ghost</button>
+            <button onclick="checkCostume('angel')">👼 Angel</button>
+            <button onclick="checkCostume('zombie')">🧟‍♂️ Zombie</button>
+            <button onclick="checkCostume('cat')">🐱 Cat</button>
+            <button onclick="checkCostume('alien')">👽 Alien</button>
+            <button onclick="checkCostume('vampire')">🧛‍♂️ Vampire</button>
+        </div>
+        
+        <div id="result" class="result"></div>
+    </div>
+    
+
+    <script>
+        async function checkCostume(costume) {
+            try {
+                const response = await fetch(`/api/check-costume?costume=${encodeURIComponent(costume)}`);
+                const data = await response.json();
+                
+                const resultDiv = document.getElementById('result');
+                
+                // Add background styling to body based on version
+                if (data.is_trick) {
+                    document.body.classList.remove('treat-mode');
+                    document.body.classList.add('trick-mode');
+                    resultDiv.innerHTML = `
+                        <h2>🎃 TRICK! 🎃</h2>
+                        <p>Oops! You've been feature-flagged… for fright. 👻</p>
+                        <p><strong>Costume:</strong> ${costume} gets a ${data.version}!</p>
+                    `;
+                } else {
+                    document.body.classList.remove('trick-mode');
+                    document.body.classList.add('treat-mode');
+                    resultDiv.innerHTML = `
+                        <h2>🍭 TREAT! 🍭</h2>
+                        <p>You've hit the golden variation. Happy toggling! 🎉</p>
+                        <p>The${costume} costume gets a ${data.version}!</p>
+                    `;
+                }
+                
+                resultDiv.className = `result ${data.is_trick ? 'trick-version' : 'treat-version'}`;
+                resultDiv.style.display = 'block';
+            } catch (error) {
+                const resultDiv = document.getElementById('result');
+                resultDiv.innerHTML = `
+                    <h2>🎃 TRICK! 🎃</h2>
+                    <p>Oops! You've been feature-flagged… for fright. 👻</p>
+                    <p>Error checking costume. Please try again.</p>
+                `;
+                resultDiv.className = 'result trick-version';
+                resultDiv.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
